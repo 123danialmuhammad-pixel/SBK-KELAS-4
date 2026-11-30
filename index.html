@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor ASTS SBK Kelas IV — Bedah Kisi-Kisi & Pembahasan</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Animasi halus saat berpindah soal atau membuka langkah tutorial */
+        .fade-in {
+            animation: fadeIn 0.22s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Kertas titik halus untuk ilustrasi sketsa */
+        .sketch-paper {
+            background-color: #ffffff;
+            background-image: radial-gradient(#cbd5e1 0.75px, transparent 0.75px);
+            background-size: 14px 14px;
+        }
+        /* Custom scrollbar tipis untuk sidebar daftar soal */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- HEADER BERSIH PUTIH DENGAN FILTER PILL -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-4">
+            <!-- Baris Atas: Logo, Judul, & Progres Paham -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <!-- Ikon Indigo Bulat -->
+                    <div class="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-200 shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight leading-tight">Tutor ASTS SBK Kelas IV</h1>
+                        <p class="text-xs sm:text-sm text-slate-500 font-medium">Bedah Kisi-Kisi, Latihan &amp; Pembahasan PG (1–20), Isian (21–30) &amp; Uraian (31–35)</p>
+                    </div>
+                </div>
+
+                <!-- Kanan: Tombol Ringkasan & Kotak Progres Paham -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <button id="btn-ringkasan" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 transition active:scale-95">
+                        <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                        </svg>
+                        Ringkasan Materi
+                    </button>
+
+                    <!-- Kotak Progres Paham (Seperti Screenshot) -->
+                    <div class="flex items-center gap-3 px-4 py-2 rounded-2xl bg-slate-50 border border-slate-200/90 min-w-[205px]">
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                                <span class="text-slate-600">Progres Paham</span>
+                                <span class="text-indigo-600 font-bold"><span id="progress-count">0</span> / 35</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                                <div id="progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <button id="btn-reset-progress" title="Reset Progres Belajar" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition active:scale-95" aria-label="Reset Progres">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Baris Bawah: Filter Jenis Soal & Filter Materi -->
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                <!-- Segmented Tab Jenis Soal -->
+                <div class="inline-flex flex-wrap items-center p-1 bg-slate-100/90 rounded-2xl border border-slate-200/70 gap-1" id="category-tabs">
+                    <button data-cat="ALL" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-indigo-600 shadow-sm">
+                        Semua (35)
+                    </button>
+                    <button data-cat="PG" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900">
+                        PG (1–20)
+                    </button>
+                    <button data-cat="ISIAN" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900">
+                        Isian (21–30)
+                    </button>
+                    <button data-cat="URAIAN" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900">
+                        Uraian (31–35)
+                    </button>
+                </div>
+
+                <!-- Garis Pemisah Vertikal -->
+                <div class="hidden sm:block h-6 w-px bg-slate-200 mx-1"></div>
+
+                <!-- Filter Pill Kelompok Materi -->
+                <div class="flex flex-wrap items-center gap-2" id="topic-tabs">
+                    <button data-topic="ALL" class="topic-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-slate-900 text-white border border-slate-900">
+                        Semua Materi
+                    </button>
+                    <button data-topic="Sketsa" class="topic-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-white text-blue-600 border border-blue-200 hover:bg-blue-50">
+                        Sketsa
+                    </button>
+                    <button data-topic="Pakaian Formal" class="topic-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-white text-emerald-600 border border-emerald-200 hover:bg-emerald-50">
+                        Pakaian Formal
+                    </button>
+                    <button data-topic="Pakaian Kasual" class="topic-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-white text-amber-600 border border-amber-200 hover:bg-amber-50">
+                        Pakaian Kasual
+                    </button>
+                    <button data-topic="Profesi & Cosplay" class="topic-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-white text-purple-600 border border-purple-200 hover:bg-purple-50">
+                        Profesi &amp; Cosplay
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA DUA KOLOM (SIDEBAR KIRI + 1 SOAL AKTIF DI KANAN) -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- KOLOM KIRI: DAFTAR NOMOR SOAL -->
+            <aside class="lg:col-span-4 bg-white rounded-3xl border border-slate-200/90 shadow-sm p-4 lg:sticky lg:top-36">
+                <div class="flex items-center justify-between px-1.5 pb-3 mb-2 border-b border-slate-100">
+                    <h2 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Daftar Nomor Soal</h2>
+                    <div class="flex items-center gap-2">
+                        <span id="sidebar-count" class="text-xs font-semibold text-slate-500">35 soal</span>
+                        <!-- Tombol buka/tutup daftar di layar mobile -->
+                        <button id="toggle-mobile-list" class="lg:hidden px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">
+                            Sembunyikan
+                        </button>
+                    </div>
+                </div>
+                <div id="question-list" class="space-y-2 max-h-[300px] lg:max-h-[68vh] overflow-y-auto pr-1 custom-scroll">
+                    <!-- Item nomor soal dirender oleh JavaScript -->
+                </div>
+            </aside>
+
+            <!-- KOLOM KANAN: KARTU DETAIL 1 SOAL AKTIF -->
+            <section class="lg:col-span-8">
+                <div id="active-question-card" class="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
+                    <!-- Konten 1 soal aktif dirender oleh JavaScript -->
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 mt-8 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <div>MI Tholabuddin Masin • Persiapan ASTS Semester Ganjil SBK Kelas IV (Fase B)</div>
+            <div>Tips: Gunakan tombol <strong>← / →</strong> di keyboard atau tombol <strong>Next</strong> di bawah soal untuk berpindah nomor.</div>
+        </div>
+    </footer>
+
+    <!-- MODAL RINGKASAN MATERI -->
+    <div id="modal-ringkasan" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden fade-in">
+            <div class="bg-indigo-600 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-xl">📚</span>
+                    <h2 class="text-base sm:text-lg font-bold">Ringkasan Materi Inti SBK Kelas IV</h2>
+                </div>
+                <button id="close-ringkasan" class="p-1.5 rounded-xl hover:bg-white/20 transition" aria-label="Tutup">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-4 text-sm text-slate-700 leading-relaxed">
+                <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-100">
+                    <h3 class="font-bold text-blue-900 mb-1.5">1. Sketsa, Alat, Teknik, &amp; Unsur Seni Rupa</h3>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Sketsa</strong> adalah gambar awal berupa garis-garis sederhana yang belum memiliki banyak detail (uraian ide awal berbentuk gambar).</li>
+                        <li><strong>Manfaat:</strong> Melatih <em>imajinasi</em> dan menuangkan ide visual secara cepat.</li>
+                        <li><strong>Alat &amp; Bahan Dasar:</strong> Pensil, penghapus, dan kertas gambar.</li>
+                        <li><strong>Teknik:</strong> Mulai dari <strong>garis tipis</strong> agar mudah dihapus, baru ditebalkan dan diberi detail.</li>
+                        <li><strong>Unsur Sketsa:</strong> Garis (vertikal, horizontal, melengkung), Bidang (gabungan garis menjelaskan bagian kecil), Bentuk (gabungan bidang membentuk wujud utuh), Warna, dan <strong>Efek Pencahayaan</strong> (membuat gambar tegas dan jelas).</li>
+                    </ul>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+                    <h3 class="font-bold text-emerald-900 mb-1.5">2. Pakaian Formal vs Pakaian Kasual</h3>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Fungsi Pakaian:</strong> Kebutuhan pokok (sandang) selain makanan dan tempat tinggal untuk melindungi dan menutup diri.</li>
+                        <li><strong>Pakaian Formal (Resmi):</strong> Contoh: <strong>Kemeja</strong> (dari bahasa Portugis <em>camisa</em> = baju/pakaian atas, sering dipakai seragam kantor/dinas), <strong>Jas</strong> (luaran tebal berlengan panjang, 1–2 kancing di depan), dan <strong>Rok</strong> (menyatu tanpa dua lubang kaki terpisah).</li>
+                        <li><strong>Pakaian Kasual (Santai):</strong> Mengutamakan <strong>kenyamanan</strong> untuk sehari-hari. Contoh: <strong>Kaos oblong</strong> (lengan pendek, leher bulat, tanpa kerah, ringan, elastis), <strong>Celana jin</strong> (kain denim berserat <em>kapas</em>), dan <strong>Sweter</strong> (pakaian hangat rajut sejak abad ke-19 bagi pekerja &amp; pelaut).</li>
+                    </ul>
+                </div>
+                <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-100">
+                    <h3 class="font-bold text-purple-900 mb-1.5">3. Pakaian Profesi, Pakaian Impian, &amp; Cosplay</h3>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Pakaian Profesi:</strong> Topi pet berlambang untuk <strong>Polisi</strong>; baju tahan panas, helm, kacamata pelindung, sarung tangan, dan <strong>sabuk petugas pemadam</strong> untuk <strong>Pemadam Kebakaran</strong>.</li>
+                        <li><strong>Pakaian Pesta Impian (Perempuan):</strong> Gaun, sepatu pesta, serta <strong>mahkota</strong> (atau pita/bando).</li>
+                        <li><strong>Cosplay:</strong> Gabungan kata <em>costume</em> + <em>play</em> = <strong>kostum bermain</strong>. Sketsa cosplay hewan dibuat dengan memilih hewan, menggambar garis dasar kostum, lalu menambah ciri khas hewan (telinga, ekor, motif bulu).</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button id="close-ringkasan-btn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition">Mengerti, Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFIKASI (Pengganti alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2.5 fade-in">
+        <span id="toast-icon">✅</span>
+        <span id="toast-msg">Tersimpan!</span>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. ASET ILUSTRASI SVG SKETSA (UNTUK SOAL BERGAMBAR NO. 5, 6, 11, DAN 12)
+        // =========================================================================
+        const SVG_ASSETS = {
+            sweter: `
+                <svg viewBox="0 0 260 190" class="w-52 sm:w-60 h-auto mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sketsa Sweter">
+                    <path d="M98 30 C112 42 148 42 162 30 L184 42 C192 48 197 65 204 100 L218 152 L195 158 L180 108 L178 152 C164 162 145 150 130 154 C115 150 96 162 82 152 L80 108 L65 158 L42 152 L56 100 C63 65 68 48 76 42 L98 30 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2.6" stroke-linejoin="round"/>
+                    <path d="M98 30 C112 42 148 42 162 30" stroke="#1e293b" stroke-width="2.4"/>
+                    <path d="M92 35 C110 52 150 52 168 35" stroke="#1e293b" stroke-width="2.2"/>
+                    <path d="M104 34 L100 42 M115 38 L113 46 M130 40 L130 48 M145 38 L147 46 M156 34 L160 42" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M80 56 L80 108 M180 56 L180 108" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M44 143 L67 149 M193 149 L216 143" stroke="#1e293b" stroke-width="2"/>
+                    <path d="M49 145 L47 153 M56 147 L54 155 M62 148 L60 156 M198 148 L200 156 M204 147 L206 155 M211 145 L213 153" stroke="#475569" stroke-width="1.4"/>
+                    <path d="M82 142 C96 150 115 140 130 144 C145 140 164 150 178 142" stroke="#1e293b" stroke-width="2"/>
+                    <path d="M92 146 L90 155 M104 147 L103 156 M118 145 L118 153 M142 145 L142 153 M156 147 L157 156 M168 146 L170 155" stroke="#475569" stroke-width="1.4"/>
+                </svg>
+            `,
+            rok: `
+                <svg viewBox="0 0 300 160" class="w-60 sm:w-68 h-auto mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sketsa Rok">
+                    <g transform="translate(10, 12)">
+                        <path d="M35 16 Q70 12 105 16 L108 28 Q70 25 32 28 Z" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.4" stroke-linejoin="round"/>
+                        <path d="M32 28 L12 122 C28 128 45 128 70 128 C95 128 112 128 128 122 L108 28 Z" fill="#f1f5f9" stroke="#1e293b" stroke-width="2.4" stroke-linejoin="round"/>
+                        <path d="M44 28 L29 125 M57 27 L49 127 M70 27 L70 128 M83 27 L91 127 M96 28 L111 125" stroke="#334155" stroke-width="1.8"/>
+                        <path d="M38 66 L22 123 M51 66 L39 126 M64 66 L60 127 M76 66 L80 127 M89 66 L101 126 M102 66 L118 123" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 2"/>
+                    </g>
+                    <g transform="translate(152, 12)">
+                        <path d="M35 16 Q70 12 105 16 L108 28 Q70 25 32 28 Z" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.4" stroke-linejoin="round"/>
+                        <path d="M32 28 L12 122 C28 128 45 128 70 128 C95 128 112 128 128 122 L108 28 Z" fill="#f1f5f9" stroke="#1e293b" stroke-width="2.4" stroke-linejoin="round"/>
+                        <path d="M44 28 L29 125 M57 27 L49 127 M70 27 L70 128 M83 27 L91 127 M96 28 L111 125" stroke="#334155" stroke-width="1.8"/>
+                        <path d="M38 66 L22 123 M51 66 L39 126 M64 66 L60 127 M76 66 L80 127 M89 66 L101 126 M102 66 L118 123" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 2"/>
+                    </g>
+                </svg>
+            `,
+            topiPolisi: `
+                <svg viewBox="0 0 260 165" class="w-52 sm:w-60 h-auto mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sketsa Topi Polisi">
+                    <path d="M36 74 C42 42 78 24 114 24 C150 24 212 46 226 78 C220 90 206 98 196 100 L64 98 C50 96 38 86 36 74 Z" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.8" stroke-linejoin="round"/>
+                    <path d="M136 32 C164 46 190 64 210 84 M124 44 C154 58 178 72 198 92" stroke="#64748b" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M64 96 C104 90 156 90 198 98 L194 114 C154 106 106 106 66 112 Z" fill="#334155" stroke="#1e293b" stroke-width="2.4" stroke-linejoin="round"/>
+                    <circle cx="182" cy="104" r="5" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.8"/>
+                    <path d="M66 110 C104 104 146 104 176 112 C154 134 106 144 54 134 C46 132 48 122 66 110 Z" fill="#0f172a" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+                    <path d="M104 38 C122 44 130 62 126 78 C122 92 108 98 98 98 C86 96 76 84 78 68 C80 52 90 42 104 38 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+                    <path d="M103 48 C113 53 118 65 115 76 C112 85 104 89 98 89 C91 88 86 80 87 69 C88 58 95 51 103 48 Z" fill="#cbd5e1"/>
+                    <path d="M102 58 L108 72 L102 80 L96 72 Z" fill="#1e293b"/>
+                </svg>
+            `,
+            pemadam: `
+                <svg viewBox="0 0 320 210" class="w-68 sm:w-76 h-auto mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sketsa Seragam Pemadam Kebakaran">
+                    <g transform="translate(8, 12)">
+                        <path d="M68 12 C80 6 102 6 114 12 L112 30 C100 34 82 34 70 30 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path d="M70 28 L44 40 L10 132 L28 140 L52 84 L52 158 C78 164 104 164 130 158 L130 84 L154 140 L172 132 L138 40 L112 28 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2.4" stroke-linejoin="round"/>
+                        <rect x="83" y="30" width="16" height="131" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
+                        <rect x="58" y="64" width="20" height="24" rx="2" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+                        <path d="M57 64 L79 64 L77 72 L59 72 Z" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.6"/>
+                        <rect x="104" y="64" width="22" height="24" rx="2" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+                        <path d="M103 64 L127 64 L125 72 L105 72 Z" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.6"/>
+                        <rect x="101" y="50" width="28" height="10" rx="1.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+                        <text x="115" y="57.5" text-anchor="middle" font-size="5.5" font-weight="800" fill="#0f172a" font-family="Inter, sans-serif">PEMADAM</text>
+                        <circle cx="68" cy="54" r="5" stroke="#1e293b" stroke-width="1.4"/>
+                        <path d="M52 104 L83 104 M99 104 L130 104 M52 110 L83 110 M99 110 L130 110" stroke="#1e293b" stroke-width="1.8"/>
+                        <path d="M52 146 L83 146 M99 146 L130 146 M52 152 L83 152 M99 152 L130 152" stroke="#1e293b" stroke-width="1.8"/>
+                        <path d="M32 76 L50 84 M30 82 L48 90 M18 112 L36 120 M16 118 L34 126" stroke="#1e293b" stroke-width="1.8"/>
+                        <path d="M150 76 L132 84 M152 82 L134 90 M164 112 L146 120 M166 118 L148 126" stroke="#1e293b" stroke-width="1.8"/>
+                    </g>
+                    <g transform="translate(202, 16)">
+                        <rect x="16" y="6" width="68" height="12" rx="2" fill="#f8fafc" stroke="#1e293b" stroke-width="2.2"/>
+                        <circle cx="50" cy="12" r="2.5" stroke="#1e293b" stroke-width="1.5"/>
+                        <path d="M16 18 L8 176 L42 176 L50 72 L58 176 L92 176 L84 18 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2.4" stroke-linejoin="round"/>
+                        <path d="M50 18 L50 68" stroke="#1e293b" stroke-width="1.8"/>
+                        <path d="M12 66 L4 68 L2 94 L11 94 M88 66 L96 68 L98 94 L89 94" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
+                        <rect x="17" y="96" width="24" height="30" rx="5" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+                        <rect x="59" y="96" width="24" height="30" rx="5" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+                        <path d="M10 144 L44 144 M10 150 L44 150 M56 144 L90 144 M56 150 L90 150" stroke="#1e293b" stroke-width="1.8"/>
+                    </g>
+                </svg>
+            `
+        };
+
+        // =========================================================================
+        // 2. DATA LENGKAP 35 BUTIR BEDAH KISI-KISI, STRATEGI, SOAL, & TUTOR BERTAHAP
+        // =========================================================================
+        const QUESTIONS_DATA = [
+            // ---------------- PILIHAN GANDA (1 - 20) ----------------
+            {
+                id: 1, type: "PG", topicGroup: "Sketsa",
+                materi: "Pengertian Sketsa",
+                indikator: "Disajikan teks soal, murid dapat melengkapi definisi sketsa secara sederhana dengan tepat.",
+                strategi: "Ingat ciri utama sketsa: masih berupa gambar rancangan awal yang sederhana, sehingga belum memiliki banyak rincian kecil (detail).",
+                level: "C1",
+                question: "Sketsa adalah gambar awal berupa garis-garis sederhana yang belum memiliki banyak ....",
+                options: { a: "warna", b: "detail", c: "ukuran", d: "kertas" },
+                answer: "b",
+                tutorSteps: [
+                    "Perhatikan kata kunci <strong>'gambar awal'</strong> dan <strong>'garis-garis sederhana'</strong> pada soal.",
+                    "Karena masih rancangan awal, sketsa dibuat cepat untuk menangkap bentuk umumnya saja, belum memuat banyak bagian kecil yang rumit (<strong>detail</strong>).",
+                    "Jadi, pilihan yang paling tepat adalah <strong>b. detail</strong>."
+                ]
+            },
+            {
+                id: 2, type: "PG", topicGroup: "Pakaian Formal",
+                materi: "Fungsi Pakaian",
+                indikator: "Disajikan teks soal, murid dapat mengidentifikasi kebutuhan pokok manusia yang berfungsi melindungi tubuh dengan tepat.",
+                strategi: "Hubungkan dengan 3 kebutuhan pokok manusia: Pangan (makanan), Papan (tempat tinggal), dan Sandang (pakaian).",
+                level: "C1",
+                question: "Selain makanan dan tempat tinggal, kebutuhan pokok manusia yang berfungsi melindungi dan menutup diri adalah ....",
+                options: { a: "perhiasan", b: "pakaian", c: "kendaraan", d: "mainan" },
+                answer: "b",
+                tutorSteps: [
+                    "Ingat tiga kebutuhan pokok (primer) manusia: makanan, tempat tinggal, dan <strong>pakaian</strong>.",
+                    "Eliminasi pilihan lain: perhiasan, kendaraan, dan mainan bukan kebutuhan pokok untuk menutup dan melindungi tubuh.",
+                    "Maka jawaban yang tepat adalah <strong>b. pakaian</strong>."
+                ]
+            },
+            {
+                id: 3, type: "PG", topicGroup: "Pakaian Formal",
+                materi: "Pakaian Formal (Kemeja)",
+                indikator: "Disajikan teks soal, murid dapat menyebutkan arti istilah camisa (kemeja) dari bahasa Portugis dengan tepat.",
+                strategi: "Kaitkan kata 'camisa' dengan letak pemakaian kemeja di tubuh, yaitu sebagai baju atau pakaian bagian atas.",
+                level: "C1",
+                question: "Istilah kemeja berasal dari bahasa Portugis yaitu <em>camisa</em> yang berarti ....",
+                options: { a: "baju atau pakaian atas", b: "topi penutup kepala", c: "celana kerja lapangan", d: "kain rajut tebal" },
+                answer: "a",
+                tutorSteps: [
+                    "Kenali wujud asli <strong>kemeja</strong> yang sering kita pakai ke sekolah atau acara resmi.",
+                    "Kemeja selalu dipakai di tubuh bagian atas (bukan topi di kepala dan bukan celana di kaki).",
+                    "Oleh karena itu, arti kata Portugis <em>camisa</em> adalah <strong>a. baju atau pakaian atas</strong>."
+                ]
+            },
+            {
+                id: 4, type: "PG", topicGroup: "Pakaian Formal",
+                materi: "Pakaian Formal (Kemeja)",
+                indikator: "Disajikan teks soal, murid dapat menentukan salah satu pemakaian utama kemeja dalam kehidupan sehari-hari dengan tepat.",
+                strategi: "Kemeja termasuk pakaian formal (resmi), sehingga cocok digunakan untuk kegiatan resmi seperti kantor, dinas, atau sekolah.",
+                level: "C2",
+                question: "Salah satu pemakaian utama kemeja dalam kehidupan sehari-hari adalah sebagai ....",
+                options: { a: "pakaian tidur", b: "seragam kantor atau dinas", c: "kostum pentas hewan", d: "pakaian renang" },
+                answer: "b",
+                tutorSteps: [
+                    "Identifikasi sifat kemeja: berkerah, berkancing rapi, dan termasuk kelompok <strong>pakaian formal</strong>.",
+                    "Coret pilihan yang tidak resmi: pakaian tidur, kostum pentas hewan, dan pakaian renang jelas bukan pemakaian kemeja.",
+                    "Jadi jawaban yang tepat adalah <strong>b. seragam kantor atau dinas</strong>."
+                ]
+            },
+            {
+                id: 5, type: "PG", topicGroup: "Pakaian Kasual",
+                materi: "Jenis-Jenis Pakaian (Gambar)",
+                indikator: "Disajikan gambar pakaian, murid dapat menentukan nama jenis pakaian tersebut dengan tepat.",
+                strategi: "Amati bagian leher, lengan, dan bawah baju pada gambar: berlengan panjang, ada karet rajut, dan tidak memiliki kupluk penutup kepala.",
+                level: "C1",
+                imageKey: "sweter",
+                question: "Perhatikan gambar berikut! Pakaian tersebut dinamakan ....",
+                options: { a: "sweter", b: "dress", c: "hoodie", d: "jas" },
+                answer: "a",
+                tutorSteps: [
+                    "Amati ciri gambar: berlengan panjang, leher bulat dengan karet rajut, serta karet di ujung lengan dan pinggang.",
+                    "Bedakan dengan <em>hoodie</em>: hoodie pasti punya kupluk/penutup kepala, sedangkan gambar ini tidak punya.",
+                    "Maka nama pakaian pada gambar adalah <strong>a. sweter</strong>."
+                ]
+            },
+            {
+                id: 6, type: "PG", topicGroup: "Pakaian Formal",
+                materi: "Jenis-Jenis Pakaian (Gambar)",
+                indikator: "Disajikan gambar pakaian, murid dapat menentukan nama jenis pakaian tersebut dengan tepat.",
+                strategi: "Perhatikan bagian bawah pakaian: berbentuk melebar dengan lipitan dan menyatu tanpa belahan dua lubang kaki.",
+                level: "C1",
+                imageKey: "rok",
+                question: "Perhatikan gambar berikut! Pakaian tersebut dinamakan ....",
+                options: { a: "sweter", b: "rok", c: "celana panjang", d: "jas" },
+                answer: "b",
+                tutorSteps: [
+                    "Lihat ciri visual gambar: dipakai mulai dari pinggang ke bawah dan memiliki lipatan-lipatan (lipit/rempel).",
+                    "Karena tidak terbagi menjadi dua pipa kaki seperti celana panjang, pakaian ini adalah <strong>b. rok</strong>."
+                ]
+            },
+            {
+                id: 7, type: "PG", topicGroup: "Pakaian Formal",
+                materi: "Contoh Pakaian Formal",
+                indikator: "Disajikan pilihan jawaban, murid dapat menentukan contoh pakaian formal dengan tepat.",
+                strategi: "Formal berarti resmi. Pilih pakaian yang biasa digunakan pada acara resmi, sekolah, atau kantor.",
+                level: "C2",
+                question: "Contoh pakaian formal adalah ....",
+                options: { a: "kemeja", b: "jaket", c: "oblong", d: "sweter" },
+                answer: "a",
+                tutorSteps: [
+                    "Ingat arti <strong>formal = resmi</strong>.",
+                    "Periksa pilihan: jaket, kaos oblong, dan sweter adalah pakaian santai (kasual).",
+                    "Satu-satunya pakaian resmi pada pilihan adalah <strong>a. kemeja</strong>."
+                ]
+            },
+            {
+                id: 8, type: "PG", topicGroup: "Pakaian Kasual",
+                materi: "Contoh Pakaian Kasual",
+                indikator: "Disajikan pilihan jawaban, murid dapat menentukan contoh pakaian kasual dengan tepat.",
+                strategi: "Kasual berarti santai untuk sehari-hari. Eliminasi semua pakaian resmi seperti kemeja, rok, dan jas.",
+                level: "C2",
+                question: "Contoh pakaian kasual adalah ....",
+                options: { a: "kemeja", b: "rok", c: "oblong", d: "jas" },
+                answer: "c",
+                tutorSteps: [
+                    "Ingat arti <strong>kasual = santai</strong> (dipakai di rumah atau bermain).",
+                    "Kemeja, rok, dan jas biasa dipakai untuk kegiatan formal/resmi.",
+                    "Maka contoh pakaian kasual yang benar adalah <strong>c. oblong</strong> (kaos oblong)."
+                ]
+            },
+            {
+                id: 9, type: "PG", topicGroup: "Pakaian Formal",
+                materi: "Sketsa Pakaian Formal (Jas)",
+                indikator: "Disajikan narasi singkat tentang pembuatan sketsa jas, murid dapat menentukan ciri utama jas dengan tepat.",
+                strategi: "Bayangkan bentuk jas sebagai luaran kemeja: berlengan panjang, berbahan kain tebal resmi, dan memiliki kancing di bagian depan.",
+                level: "C2",
+                question: "Lek Irul membuat sketsa jas. Berikut ciri utama jas adalah ....",
+                options: { a: "berlengan pendek", b: "dibuat dari denim", c: "memiliki kancing", d: "termasuk pakaian hangat" },
+                answer: "c",
+                tutorSteps: [
+                    "Cek satu per satu pernyataan tentang jas:",
+                    "Jas berlengan panjang (bukan pendek), bukan dari kain denim (itu celana jin), dan fungsi utamanya pakaian resmi (bukan pakaian hangat seperti sweter).",
+                    "Ciri utama jas saat digambar sketsanya adalah kerah lipat dan <strong>c. memiliki kancing</strong>."
+                ]
+            },
+            {
+                id: 10, type: "PG", topicGroup: "Sketsa",
+                materi: "Manfaat Sketsa",
+                indikator: "Disajikan teks soal, murid dapat menentukan hal yang dilatih melalui kegiatan menggambar sketsa dengan tepat.",
+                strategi: "Menggambar sketsa dimulai dari membayangkan wujud objek di dalam pikiran lalu menggambarnya, sehingga melatih daya imajinasi.",
+                level: "C2",
+                question: "Sketsa dapat dikatakan sebagai kegiatan mendasar dan sangat penting untuk melatih ....",
+                options: { a: "ekspresi", b: "kesabaran", c: "imajinasi", d: "mental" },
+                answer: "c",
+                tutorSteps: [
+                    "Saat membuat sketsa (misalnya pakaian impian atau cosplay), kita membayangkan ide bentuk di dalam pikiran.",
+                    "Kemampuan membayangkan dan mencipta gagasan visual inilah yang disebut <strong>c. imajinasi</strong>."
+                ]
+            },
+            {
+                id: 11, type: "PG", topicGroup: "Profesi & Cosplay",
+                materi: "Pakaian Profesi (Topi)",
+                indikator: "Disajikan gambar sketsa perlengkapan/pakaian, murid dapat menentukan profesi yang menggunakannya dengan tepat.",
+                strategi: "Amati bentuk topi pet yang memiliki pita dan lambang perisai di bagian depan—itu adalah atribut khas petugas kepolisian.",
+                level: "C2",
+                imageKey: "topiPolisi",
+                question: "Perhatikan gambar berikut! Objek pada sketsa tersebut digunakan oleh profesi ....",
+                options: { a: "koki", b: "guru", c: "polisi", d: "dokter" },
+                answer: "c",
+                tutorSteps: [
+                    "Amati bentuk objek: ini adalah <strong>topi pet</strong> dengan visor depan dan lambang perisai di tengahnya.",
+                    "Bandingkan: koki memakai topi tinggi putih, dokter memakai jas putih & stetoskop, guru memakai kemeja/batik.",
+                    "Maka profesi yang menggunakan topi tersebut adalah <strong>c. polisi</strong>."
+                ]
+            },
+            {
+                id: 12, type: "PG", topicGroup: "Profesi & Cosplay",
+                materi: "Pakaian Profesi (Seragam)",
+                indikator: "Disajikan gambar sketsa perlengkapan/pakaian, murid dapat menentukan profesi yang menggunakannya dengan tepat.",
+                strategi: "Cari petunjuk teks dan detail keamanan pada gambar: terdapat tulisan 'PEMADAM' di dada serta garis reflektif di lengan dan celana.",
+                level: "C2",
+                imageKey: "pemadam",
+                question: "Perhatikan gambar berikut! Objek pada sketsa tersebut digunakan oleh profesi ....",
+                options: { a: "pemadam kebakaran", b: "masinis", c: "polisi", d: "dokter" },
+                answer: "a",
+                tutorSteps: [
+                    "Lihat detail kecil di bagian dada kanan gambar: tertulis jelas kata <strong>'PEMADAM'</strong>.",
+                    "Ciri tambahan lainnya adalah garis pemantul cahaya (reflektif) dan pelindung lutut pada celana.",
+                    "Jadi profesi pengguna seragam ini adalah <strong>a. pemadam kebakaran</strong>."
+                ]
+            },
+            {
+                id: 13, type: "PG", topicGroup: "Sketsa",
+                materi: "Teknik Menggambar Sketsa",
+                indikator: "Disajikan teks soal, murid dapat menentukan tahapan awal menggoreskan garis saat membuat sketsa dengan tepat.",
+                strategi: "Ingat aturan dasar sketsa: mulai dari garis tipis agar mudah dihapus jika salah, baru ditebalkan dan diberi detail.",
+                level: "C2",
+                question: "Saat menggambar sketsa, proses menggoreskan garis dimulai dari ....",
+                options: {
+                    a: "garis tebal lalu dihapus semua",
+                    b: "garis tipis, kemudian ditebalkan dan diperjelas detail bagian-bagiannya",
+                    c: "bagian bawah lalu langsung diwarnai gelap",
+                    d: "detail kancing terlebih dahulu sebelum bentuk luar"
+                },
+                answer: "b",
+                tutorSteps: [
+                    "Aturan utama saat membuat sketsa adalah <strong>tipis dulu, baru tebal</strong>.",
+                    "Goresan tipis memudahkan kita memperbaiki bentuk yang kurang proporsional tanpa mengotori kertas.",
+                    "Setelah bentuk luar pas, barulah ditebalkan dan diberi detail. Jawaban benar adalah <strong>b</strong>."
+                ]
+            },
+            {
+                id: 14, type: "PG", topicGroup: "Pakaian Kasual",
+                materi: "Karakteristik Pakaian Kasual",
+                indikator: "Disajikan teks soal, murid dapat menentukan hal utama yang diprioritaskan dalam pakaian kasual dengan tepat.",
+                strategi: "Pakaian sehari-hari di rumah atau saat bermain harus membuat tubuh bebas bergerak, sehingga yang utama adalah kenyamanan.",
+                level: "C2",
+                question: "Pakaian kasual bersifat santai, tidak resmi, dan cocok dipakai sehari-hari karena mengutamakan ....",
+                options: { a: "kemewahan", b: "kenyamanan", c: "aturan upacara", d: "formalitas" },
+                answer: "b",
+                tutorSteps: [
+                    "Pakaian kasual dipakai untuk beraktivitas santai sehari-hari.",
+                    "Kemewahan, aturan upacara, dan formalitas bukanlah tujuan pakaian santai.",
+                    "Hal utama yang diprioritaskan pakaian kasual adalah <strong>b. kenyamanan</strong>."
+                ]
+            },
+            {
+                id: 15, type: "PG", topicGroup: "Pakaian Kasual",
+                materi: "Jenis Pakaian Kasual",
+                indikator: "Disajikan deskripsi ciri-ciri pakaian, murid dapat menentukan jenis pakaian kasual yang dimaksud dengan tepat.",
+                strategi: "Tangkap petunjuk langsung pada kalimat soal: 'leher bulat/oblong' dan 'tidak berkerah'.",
+                level: "C1",
+                question: "Jenis pakaian berlengan pendek dengan leher bulat/oblong, tidak berkerah, ringan, dan elastis disebut ....",
+                options: { a: "jas", b: "kaos oblong", c: "jas hujan", d: "kemeja dinas" },
+                answer: "b",
+                tutorSteps: [
+                    "Perhatikan kata kunci langsung di dalam soal: <strong>leher bulat/oblong</strong> dan <strong>tidak berkerah</strong>.",
+                    "Jas dan kemeja dinas memiliki kerah, sedangkan jas hujan berbahan tahan air.",
+                    "Maka jawaban yang paling tepat adalah <strong>b. kaos oblong</strong>."
+                ]
+            },
+            {
+                id: 16, type: "PG", topicGroup: "Sketsa",
+                materi: "Unsur Sketsa",
+                indikator: "Disajikan deskripsi bentuk garis, murid dapat menentukan unsur utama dalam pembuatan sketsa dengan tepat.",
+                strategi: "Vertikal (tegak), horizontal (mendatar), dan melengkung adalah macam-macam bentuk dari unsur garis.",
+                level: "C1",
+                question: "Unsur utama dalam pembuatan sketsa yang terdiri atas garis vertikal, horizontal, dan melengkung adalah ....",
+                options: { a: "titik", b: "garis", c: "warna", d: "bidang" },
+                answer: "b",
+                tutorSteps: [
+                    "Baca kalimat soal dengan teliti: sudah disebutkan <em>'terdiri atas garis vertikal, horizontal, dan melengkung'</em>.",
+                    "Unsur utama pembentuk sketsa yang dimaksud adalah <strong>b. garis</strong>."
+                ]
+            },
+            {
+                id: 17, type: "PG", topicGroup: "Sketsa",
+                materi: "Alat dan Bahan Sketsa",
+                indikator: "Disajikan teks soal, murid dapat menentukan alat dan bahan dasar untuk membuat sketsa pakaian impian dengan tepat.",
+                strategi: "Pilih 3 perlengkapan paling mendasar untuk menggambar sketsa di atas kertas: pensil, penghapus, dan kertas gambar.",
+                level: "C1",
+                question: "Alat dan bahan dasar yang perlu disiapkan saat membuat sketsa pakaian impian adalah ....",
+                options: {
+                    a: "cat minyak, kuas besar, dan kanvas",
+                    b: "pensil, penghapus, dan kertas gambar",
+                    c: "gunting, lem kertas, dan benang wol",
+                    d: "penggaris besi, jangka, dan cat air"
+                },
+                answer: "b",
+                tutorSteps: [
+                    "Sketsa adalah menggambar garis awal, bukan melukis cat minyak di kanvas (a) dan bukan kerajinan gunting-tempel (c).",
+                    "Tiga alat dan bahan paling dasar yang selalu disiapkan untuk sketsa adalah <strong>b. pensil, penghapus, dan kertas gambar</strong>."
+                ]
+            },
+            {
+                id: 18, type: "PG", topicGroup: "Pakaian Formal",
+                materi: "Sketsa Rok dan Celana",
+                indikator: "Disajikan teks soal, murid dapat membandingkan perbedaan mendasar antara sketsa rok dan sketsa celana panjang dengan tepat.",
+                strategi: "Bandingkan bagian bawahnya: rok menyatu tanpa lubang kaki terpisah, sedangkan celana panjang terbagi dua lubang kaki kiri dan kanan.",
+                level: "C4",
+                question: "Perbedaan mendasar antara sketsa rok dan sketsa celana panjang pada bagian bawah tubuh adalah ....",
+                options: {
+                    a: "rok memiliki dua lubang kaki, sedangkan celana panjang menyatu",
+                    b: "rok tidak dibagi menjadi lubang kaki kiri dan kanan, sedangkan celana panjang memiliki dua lubang untuk masing-masing kaki",
+                    c: "rok hanya dibuat dari bahan denim, sedangkan celana panjang dari wol",
+                    d: "rok tidak menutupi pinggul, sedangkan celana panjang dimulai dari leher"
+                },
+                answer: "b",
+                tutorSteps: [
+                    "Bandingkan bentuk visual keduanya pada bagian kaki:",
+                    "<strong>Rok</strong> menyatu terbuka di bawah (tidak dibagi dua lubang kaki). Sebaliknya, <strong>celana panjang</strong> memiliki dua pipa/lubang terpisah untuk kaki kiri dan kaki kanan.",
+                    "Pilihan (a) terbalik, sedangkan (c) dan (d) tidak sesuai fakta. Jadi jawabannya adalah <strong>b</strong>."
+                ]
+            },
+            {
+                id: 19, type: "PG", topicGroup: "Profesi & Cosplay",
+                materi: "Perlengkapan Pemadam Kebakaran",
+                indikator: "Disajikan daftar perlengkapan, murid dapat melengkapi perlengkapan pakaian pemadam kebakaran dengan tepat.",
+                strategi: "Gunakan logika keselamatan kerja petugas pemadam api: pilih perlengkapan resmi pelindung tubuh, bukan aksesori santai/pesta.",
+                level: "C1",
+                question: "Perlengkapan pakaian pemadam kebakaran yang disebutkan dalam materi antara lain baju tahan panas, helm, kacamata pelindung, sarung tangan, dan ....",
+                options: { a: "topi pantai", b: "sabuk petugas pemadam", c: "dasi kupu-kupu", d: "mahkota ulang tahun" },
+                answer: "b",
+                tutorSteps: [
+                    "Petugas pemadam kebakaran bekerja menghadapi api dan bahaya, sehingga semua perlengkapannya berfungsi melindungi diri dan membantu tugas.",
+                    "Eliminasi pilihan yang tidak masuk akal: topi pantai, dasi kupu-kupu, dan mahkota ulang tahun.",
+                    "Perlengkapan yang tepat adalah <strong>b. sabuk petugas pemadam</strong>."
+                ]
+            },
+            {
+                id: 20, type: "PG", topicGroup: "Profesi & Cosplay",
+                materi: "Kostum Cosplay",
+                indikator: "Disajikan teks soal, murid dapat menyebutkan arti gabungan kata costume dan play (cosplay) dengan tepat.",
+                strategi: "Terjemahkan dua kata bahasa Inggrisnya langsung: costume = kostum, play = bermain.",
+                level: "C1",
+                question: "Kata <em>cosplay</em> berasal dari gabungan kata bahasa Inggris <em>costume</em> dan <em>play</em> yang berarti ....",
+                options: { a: "pakaian santai di rumah", b: "kostum bermain", c: "seragam upacara bendera", d: "kain tenun tradisional" },
+                answer: "b",
+                tutorSteps: [
+                    "Pecah dua kata asalnya: <em>costume</em> artinya <strong>kostum</strong>, dan <em>play</em> artinya <strong>bermain</strong>.",
+                    "Jika digabungkan, <em>cosplay</em> berarti <strong>b. kostum bermain</strong>."
+                ]
+            },
+
+            // ---------------- ISIAN SINGKAT (21 - 30) ----------------
+            {
+                id: 21, type: "ISIAN", topicGroup: "Sketsa",
+                materi: "Alat Membuat Sketsa",
+                indikator: "Disajikan pernyataan rumpang, murid dapat menyebutkan alat utama selain penghapus untuk membuat sketsa dengan benar.",
+                strategi: "Pasangan utama penghapus saat menggambar garis sketsa di atas kertas adalah pensil.",
+                level: "C1",
+                formatHint: "1 kata (contoh: pensil)",
+                question: "Alat yang digunakan dalam membuat sketsa adalah .................. dan penghapus.",
+                acceptedAnswers: ["pensil", "pensil gambar"],
+                answerDisplay: "pensil",
+                tutorSteps: [
+                    "Pikirkan alat gambar utama yang pasangannya adalah <strong>penghapus</strong>.",
+                    "Alat untuk menggoreskan garis tipis yang mudah dihapus saat membuat sketsa adalah <strong>pensil</strong>."
+                ]
+            },
+            {
+                id: 22, type: "ISIAN", topicGroup: "Sketsa",
+                materi: "Pengertian Sketsa",
+                indikator: "Disajikan definisi singkat, murid dapat menyebutkan istilah gambar awal berupa garis-garis sederhana dengan benar.",
+                strategi: "Hubungkan definisi 'gambar awal berupa garis-garis sederhana' dengan istilah utama pada bab ini (sama seperti PG Nomor 1).",
+                level: "C1",
+                formatHint: "1 kata (contoh: sketsa)",
+                question: "Gambar awal berupa garis-garis sederhana yang belum memiliki banyak detail disebut ..................",
+                acceptedAnswers: ["sketsa"],
+                answerDisplay: "sketsa",
+                tutorSteps: [
+                    "Perhatikan kata kunci: <strong>gambar awal</strong>, <strong>garis-garis sederhana</strong>, dan <strong>belum banyak detail</strong>.",
+                    "Istilah seni rupa untuk gambar rancangan awal tersebut adalah <strong>sketsa</strong>."
+                ]
+            },
+            {
+                id: 23, type: "ISIAN", topicGroup: "Pakaian Formal",
+                materi: "Ciri Pakaian Formal (Jas)",
+                indikator: "Disajikan deskripsi pakaian resmi luaran kemeja, murid dapat menyebutkan nama jenis pakaian tersebut dengan benar.",
+                strategi: "Ciri khas: pakaian resmi berbahan tebal, dipakai sebagai luaran (outer) kemeja, dan punya 1–2 kancing di depan.",
+                level: "C1",
+                formatHint: "1 kata nama pakaian",
+                question: "Pakaian resmi berbahan tebal berlengan panjang yang menjadi luaran (outer) kemeja dan umumnya memiliki 1 atau 2 kancing di bagian depan disebut ..................",
+                acceptedAnswers: ["jas", "baju jas"],
+                answerDisplay: "jas",
+                tutorSteps: [
+                    "Gabungkan 3 petunjuk di soal: <strong>resmi</strong>, <strong>luaran kemeja</strong>, dan <strong>1 atau 2 kancing di depan</strong>.",
+                    "Nama pakaian formal yang sesuai dengan semua ciri tersebut adalah <strong>jas</strong>."
+                ]
+            },
+            {
+                id: 24, type: "ISIAN", topicGroup: "Pakaian Kasual",
+                materi: "Pengertian Pakaian Kasual",
+                indikator: "Disajikan deskripsi pakaian santai sehari-hari, murid dapat menyebutkan jenis pakaian yang dimaksud dengan benar.",
+                strategi: "Lawan dari pakaian formal (resmi) adalah pakaian kasual (santai, nyaman untuk sehari-hari).",
+                level: "C1",
+                formatHint: "1 kata (contoh: kasual)",
+                question: "Pakaian yang bersifat santai, tidak resmi, dan dipakai dalam kegiatan sehari-hari dengan mengutamakan kenyamanan disebut pakaian ..................",
+                acceptedAnswers: ["kasual", "casual", "santai"],
+                answerDisplay: "kasual",
+                tutorSteps: [
+                    "Ingat dua kelompok pakaian utama: pakaian formal (resmi) dan pakaian <strong>kasual</strong> (santai).",
+                    "Karena soal menyebut sifat santai, tidak resmi, dan mengutamakan kenyamanan, jawabannya adalah <strong>kasual</strong>."
+                ]
+            },
+            {
+                id: 25, type: "ISIAN", topicGroup: "Pakaian Kasual",
+                materi: "Sejarah Pakaian Hangat",
+                indikator: "Disajikan deskripsi sejarah pakaian rajut abad ke-19, murid dapat menyebutkan nama pakaian tersebut dengan benar.",
+                strategi: "Fokus pada kata kunci 'pakaian hangat berbahan rajut' yang dulu banyak dipakai pelaut dan pekerja di daerah beriklim dingin.",
+                level: "C1",
+                formatHint: "1 kata (sweter / sweater)",
+                question: "Pakaian hangat berbahan rajut yang mulai dikenal pada abad ke-19 bagi pekerja dan pelaut di daerah beriklim dingin adalah ..................",
+                acceptedAnswers: ["sweter", "sweater"],
+                answerDisplay: "sweter",
+                tutorSteps: [
+                    "Tangkap kata kunci <strong>pakaian hangat berbahan rajut</strong> dan <strong>pekerja/pelaut di iklim dingin</strong>.",
+                    "Nama pakaian rajut hangat tersebut adalah <strong>sweter</strong> (ejaan serapan baku bahasa Indonesia dari <em>sweater</em>)."
+                ]
+            },
+            {
+                id: 26, type: "ISIAN", topicGroup: "Pakaian Kasual",
+                materi: "Bahan Dasar Celana Jin",
+                indikator: "Disajikan pernyataan tentang celana jin dan kain denim, murid dapat menyebutkan asal serat dasarnya dengan benar.",
+                strategi: "Kain denim adalah kain katun yang ditenun tebal dan kuat. Serat alami pembuat kain katun berasal dari tanaman kapas.",
+                level: "C1",
+                formatHint: "1 kata nama serat alami",
+                question: "Celana jin terbuat dari kain denim yang serat dasarnya berasal dari ..................",
+                acceptedAnswers: ["kapas", "katun", "serat kapas", "tanaman kapas"],
+                answerDisplay: "kapas",
+                tutorSteps: [
+                    "Kain denim untuk celana jin termasuk jenis kain katun yang ditenun sangat rapat.",
+                    "Serat dasar pembuat benang katun/denim berasal dari tumbuhan <strong>kapas</strong>."
+                ]
+            },
+            {
+                id: 27, type: "ISIAN", topicGroup: "Sketsa",
+                materi: "Unsur Pembentuk Sketsa",
+                indikator: "Disajikan deskripsi bagian yang terbentuk dari gabungan garis, murid dapat menyebutkan istilah unsur tersebut dengan benar.",
+                strategi: "Ingat urutan unsur sketsa: Titik → Garis → Bidang → Bentuk. Gabungan beberapa garis yang bertemu akan membentuk bidang.",
+                level: "C1",
+                formatHint: "1 kata unsur seni rupa",
+                question: "Bagian terbentuk dari garis-garis yang dapat disatukan dan menjelaskan bagian kecil dari suatu gambar disebut ..................",
+                acceptedAnswers: ["bidang"],
+                answerDisplay: "bidang",
+                tutorSteps: [
+                    "Ikuti urutan pembentuk gambar: beberapa titik membentuk <em>garis</em>, lalu beberapa garis yang disatukan membentuk <strong>bidang</strong>.",
+                    "Jadi bagian kecil datar dari gabungan garis tersebut disebut <strong>bidang</strong>."
+                ]
+            },
+            {
+                id: 28, type: "ISIAN", topicGroup: "Sketsa",
+                materi: "Bentuk Uraian Ide Sketsa",
+                indikator: "Disajikan pernyataan rumpang, murid dapat menyebutkan bentuk uraian ide awal dari sketsa dengan benar.",
+                strategi: "Sketsa adalah cara menuangkan atau menguraikan ide awal seorang perupa secara visual dalam bentuk gambar.",
+                level: "C1",
+                formatHint: "1 kata (contoh: gambar)",
+                question: "Sketsa merupakan uraian ide awal berbentuk ..................",
+                acceptedAnswers: ["gambar", "garis", "goresan garis", "gambar sederhana"],
+                answerDisplay: "gambar",
+                tutorSteps: [
+                    "Bandingkan: penulis menguraikan ide dalam bentuk tulisan, sedangkan pembuat sketsa menguraikan ide awal dalam bentuk <strong>gambar</strong>.",
+                    "Maka jawaban yang tepat adalah <strong>gambar</strong>."
+                ]
+            },
+            {
+                id: 29, type: "ISIAN", topicGroup: "Sketsa",
+                materi: "Teknik Penegasan Sketsa",
+                indikator: "Disajikan pernyataan tentang penegasan gambar sketsa, murid dapat menyebutkan nama efek yang diberikan dengan benar.",
+                strategi: "Salah satu dari 5 unsur sketsa adalah efek pencahayaan (gelap-terang) agar gambar tampak tegas, berdimensi, dan jelas.",
+                level: "C2",
+                formatHint: "1 kata setelah kata 'efek'",
+                question: "Efek yang diberikan pada sketsa sehingga gambar terlihat tegas dan jelas disebut efek ..................",
+                acceptedAnswers: ["pencahayaan", "cahaya", "gelap terang", "arsiran"],
+                answerDisplay: "pencahayaan",
+                tutorSteps: [
+                    "Ingat 5 unsur sketsa: garis, warna, bidang, bentuk, dan <strong>efek pencahayaan</strong>.",
+                    "Efek pencahayaan (gelap-terang/arsiran) diberikan agar gambar sketsa terlihat lebih tegas dan jelas."
+                ]
+            },
+            {
+                id: 30, type: "ISIAN", topicGroup: "Profesi & Cosplay",
+                materi: "Sketsa Pakaian Impian",
+                indikator: "Disajikan contoh pakaian pesta ulang tahun impian, murid dapat melengkapi aksesori/perlengkapannya dengan benar.",
+                strategi: "Bayangkan aksesori kepala yang sering melengkapi gaun pesta ulang tahun impian anak perempuan, seperti mahkota.",
+                level: "C2",
+                formatHint: "1 kata aksesori kepala",
+                question: "Contoh pakaian pesta ulang tahun impian untuk anak perempuan biasanya berupa gaun, sepatu pesta, serta ..................",
+                acceptedAnswers: ["mahkota", "pita", "bando", "mahkota ulang tahun", "tiara", "aksesori"],
+                answerDisplay: "mahkota (atau bando / pita)",
+                tutorSteps: [
+                    "Lengkapi bagian dari atas ke bawah: badan memakai gaun, kaki memakai sepatu pesta, dan kepala biasanya diberi hiasan.",
+                    "Hiasan kepala yang paling khas untuk pesta ulang tahun impian anak perempuan adalah <strong>mahkota</strong> (boleh juga bando atau pita)."
+                ]
+            },
+
+            // ---------------- URAIAN / ESSAY (31 - 35) ----------------
+            {
+                id: 31, type: "URAIAN", topicGroup: "Pakaian Formal",
+                materi: "Contoh Pakaian Formal",
+                indikator: "Disajikan pertanyaan langsung, murid dapat menyebutkan tiga contoh pakaian formal dengan benar.",
+                strategi: "Perhatikan jumlah yang diminta (TIGA). Tuliskan 3 contoh pakaian resmi secara bernomor agar rapi dan mendapat nilai penuh.",
+                level: "C1",
+                formatHint: "Sebutkan minimal 3 contoh",
+                question: "Sebutkan tiga contoh pakaian formal!",
+                sampleAnswer: "Tiga contoh pakaian formal adalah:\n1. Kemeja\n2. Jas\n3. Rok formal (atau celana bahan panjang / kebaya / gaun resmi).",
+                checklist: [
+                    "Menyebutkan minimal 3 contoh pakaian.",
+                    "Semua contoh termasuk pakaian resmi (bukan kaos oblong atau sweter)."
+                ],
+                tutorSteps: [
+                    "Cek jumlah yang diminta soal: harus <strong>tiga</strong> contoh (jangan kurang!).",
+                    "Pilih contoh yang sudah dibahas di materi SBK: <strong>kemeja</strong>, <strong>jas</strong>, dan <strong>rok formal / celana bahan</strong>.",
+                    "Tulis menggunakan nomor 1, 2, 3 agar mudah diperiksa oleh guru."
+                ]
+            },
+            {
+                id: 32, type: "URAIAN", topicGroup: "Pakaian Kasual",
+                materi: "Pengertian & Contoh Kasual",
+                indikator: "Disajikan pertanyaan langsung, murid dapat menjelaskan pengertian pakaian kasual beserta dua contohnya dengan benar.",
+                strategi: "Soal ini memiliki 2 perintah: (1) Jelaskan pengertian pakaian kasual, dan (2) Berikan 2 contohnya. Pastikan keduanya dijawab!",
+                level: "C2",
+                formatHint: "Tulis pengertian + 2 contoh",
+                question: "Jelaskan secara singkat pengertian pakaian kasual dan berikan dua contohnya!",
+                sampleAnswer: "Pakaian kasual adalah pakaian yang bersifat santai, tidak resmi, dan dipakai dalam kegiatan sehari-hari dengan mengutamakan kenyamanan.\nContohnya: kaos oblong dan celana jin (atau sweter / jaket).",
+                checklist: [
+                    "Menjelaskan pengertian (santai, tidak resmi, sehari-hari, nyaman).",
+                    "Menyebutkan minimal 2 contoh pakaian kasual (misal: kaos oblong & celana jin)."
+                ],
+                tutorSteps: [
+                    "Bagian 1 (Pengertian): Masukkan kata kunci <em>santai, tidak resmi, sehari-hari, dan mengutamakan kenyamanan</em>.",
+                    "Bagian 2 (Contoh): Tambahkan kalimat <em>'Contohnya adalah kaos oblong dan celana jin'</em>.",
+                    "Periksa kembali apakah kedua pertanyaan sudah terjawab lengkap."
+                ]
+            },
+            {
+                id: 33, type: "URAIAN", topicGroup: "Sketsa",
+                materi: "Langkah Sketsa Formal",
+                indikator: "Disajikan pertanyaan langsung, murid dapat menyebutkan tiga langkah dalam membuat sketsa pakaian formal secara runtut.",
+                strategi: "Gunakan urutan 3 tahap logis dari awal sampai selesai: (1) Siapkan alat & ide, (2) Gores garis tipis bentuk luar, (3) Tebalkan & beri detail.",
+                level: "C3",
+                formatHint: "Tuliskan 3 langkah berurutan",
+                question: "Sebutkan tiga langkah dalam membuat sketsa pakaian formal!",
+                sampleAnswer: "Tiga langkah membuat sketsa pakaian formal:\n1. Menyiapkan alat dan bahan (pensil, penghapus, kertas gambar) serta menentukan model pakaian formal (misalnya kemeja atau jas).\n2. Menggambar bentuk dasar/pola luar pakaian dengan goresan garis tipis terlebih dahulu (kerah, bahu, lengan, badan).\n3. Menebalkan garis sketsa, menghapus garis bantu, serta menambahkan detail seperti kancing, saku, dan lipatan kain.",
+                checklist: [
+                    "Langkah 1: Menyiapkan alat/bahan atau menentukan jenis pakaian.",
+                    "Langkah 2: Menggambar bentuk luar/pola dasar dengan garis tipis.",
+                    "Langkah 3: Menebalkan garis dan menambah detail (kancing/saku/kerah)."
+                ],
+                tutorSteps: [
+                    "Soal prosedur (Level C3) harus disusun secara <strong>runtut dari awal sampai akhir</strong>.",
+                    "Tahap 1: Persiapan alat (pensil, penghapus, kertas) dan menentukan jenis pakaian formal.",
+                    "Tahap 2 & 3: Menggores garis tipis untuk pola dasar dulu, lalu menebalkan garis serta menambahkan detail kancing/saku."
+                ]
+            },
+            {
+                id: 34, type: "URAIAN", topicGroup: "Sketsa",
+                materi: "Perbedaan Bidang & Bentuk",
+                indikator: "Disajikan pertanyaan langsung, murid dapat menjelaskan perbedaan antara bidang dan bentuk dalam pembuatan sketsa dengan benar.",
+                strategi: "Jelaskan arti keduanya dengan kata pembanding 'sedangkan': Bidang = gabungan garis (bagian kecil), Bentuk = gabungan bidang (wujud utuh).",
+                level: "C4",
+                formatHint: "Bandingkan bidang vs bentuk",
+                question: "Jelaskan perbedaan antara bidang dan bentuk dalam pembuatan sketsa!",
+                sampleAnswer: "Bidang adalah bagian datar yang terbentuk dari gabungan beberapa garis untuk menjelaskan bagian kecil dari suatu gambar. Sedangkan bentuk adalah gabungan dari beberapa bidang yang membentuk wujud keseluruhan objek sketsa secara utuh dan jelas.",
+                checklist: [
+                    "Menjelaskan arti bidang (gabungan garis, bagian kecil gambar).",
+                    "Menjelaskan arti bentuk (gabungan bidang, wujud keseluruhan gambar).",
+                    "Menggunakan kata pembanding (misalnya: 'sedangkan')."
+                ],
+                tutorSteps: [
+                    "Ingat bedanya: <strong>Bidang</strong> berskala lebih kecil (gabungan garis, contoh: potongan kerah atau saku saja).",
+                    "<strong>Bentuk</strong> berskala utuh (gabungan beberapa bidang yang sudah menjadi wujud baju secara keseluruhan).",
+                    "Gabungkan keduanya dalam satu penjelasan menggunakan kata penghubung <strong>'sedangkan'</strong>."
+                ]
+            },
+            {
+                id: 35, type: "URAIAN", topicGroup: "Profesi & Cosplay",
+                materi: "Sketsa Cosplay Hewan",
+                indikator: "Disajikan pertanyaan langsung, murid dapat menjelaskan pengertian cosplay serta langkah-langkah membuat sketsa cosplay hewan dengan lengkap.",
+                strategi: "Pisahkan jawaban menjadi 2 bagian jelas: (A) Pengertian cosplay (costume + play), lalu (B) Urutan langkah menggambar sketsa cosplay hewan.",
+                level: "C3",
+                formatHint: "Pengertian + langkah-langkah",
+                question: "Apa yang dimaksud dengan <em>cosplay</em>, dan bagaimana langkah-langkah membuat sketsa <em>cosplay</em> hewan?",
+                sampleAnswer: "Pengertian: Cosplay (dari kata costume dan play) adalah kegiatan memakai kostum dan aksesori untuk meniru atau memerankan tokoh/karakter tertentu.\n\nLangkah-langkah membuat sketsa cosplay hewan:\n1. Menentukan jenis hewan yang akan dijadikan tema kostum (misalnya kelinci, kucing, atau singa).\n2. Menggambar sketsa bentuk dasar pakaian/kostum dengan garis tipis.\n3. Menambahkan ciri khas hewan pada sketsa (seperti telinga, ekor, cakar, atau motif bulu).\n4. Menebalkan garis sketsa, menghapus garis bantu, dan merapikan detail.",
+                checklist: [
+                    "Menjelaskan pengertian cosplay (kostum bermain/meniru tokoh).",
+                    "Langkah menentukan jenis hewan tema kostum.",
+                    "Langkah menggambar garis dasar kostum secara tipis.",
+                    "Langkah menambahkan ciri khas hewan (telinga, ekor, motif bulu) & menebalkan garis."
+                ],
+                tutorSteps: [
+                    "Bagian 1 (Pengertian): Sebutkan asal kata <em>costume</em> + <em>play</em>, yaitu mengenakan kostum untuk bermain peran meniru karakter tertentu.",
+                    "Bagian 2 (Langkah Awal): Mulai dengan menentukan jenis hewan dan menggambar pola dasar kostum dengan garis tipis.",
+                    "Bagian 3 (Langkah Akhir): Tambahkan ciri khas hewan (telinga, ekor, motif bulu), lalu tebalkan dan rapikan garis sketsa."
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 3. STATE APLIKASI & LOCALSTORAGE
+        // =========================================================================
+        const STORAGE_KEY = "sbk_kelas4_asts_2026_v2";
+
+        let appState = {
+            category: "ALL",       // "ALL" | "PG" | "ISIAN" | "URAIAN"
+            topic: "ALL",          // "ALL" | "Sketsa" | "Pakaian Formal" | "Pakaian Kasual" | "Profesi & Cosplay"
+            activeId: 1,           // Nomor soal yang sedang dibuka
+            mastered: [],          // Array ID soal yang ditandai sudah paham
+            selectedPg: {},        // Pilihan sementara PG sebelum dicek { id: 'a' }
+            checkedAnswers: {},    // Hasil cek jawaban { id: { value, isCorrect } }
+            revealedSteps: {},     // Jumlah langkah tutorial yang sudah dibuka per soal { id: 0..N }
+            mobileListOpen: true
+        };
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed.mastered)) appState.mastered = parsed.mastered;
+                    if (parsed.checkedAnswers && typeof parsed.checkedAnswers === "object") appState.checkedAnswers = parsed.checkedAnswers;
+                }
+            } catch (e) {
+                console.warn("Gagal memuat state:", e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    mastered: appState.mastered,
+                    checkedAnswers: appState.checkedAnswers
+                }));
+            } catch (e) {
+                console.warn("Gagal menyimpan state:", e);
+            }
+        }
+
+        // =========================================================================
+        // 4. UTILITAS (TOAST, FILTER, NORMALISASI)
+        // =========================================================================
+        let toastTimer = null;
+        function showToast(msg, icon = "✅") {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-msg").textContent = msg;
+            document.getElementById("toast-icon").textContent = icon;
+            toast.classList.remove("hidden");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add("hidden"), 2500);
+        }
+
+        function normalizeText(str) {
+            return String(str || "").toLowerCase().trim().replace(/[.,!?]/g, "").replace(/\s+/g, " ");
+        }
+
+        function isIsianCorrect(q, userVal) {
+            const norm = normalizeText(userVal);
+            if (!norm) return false;
+            return q.acceptedAnswers.some(ans => {
+                const normAns = normalizeText(ans);
+                return norm === normAns || norm.includes(normAns);
+            });
+        }
+
+        function escapeHtml(text) {
+            return String(text || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function getFilteredQuestions() {
+            return QUESTIONS_DATA.filter(q => {
+                if (appState.category !== "ALL" && q.type !== appState.category) return false;
+                if (appState.topic !== "ALL" && q.topicGroup !== appState.topic) return false;
+                return true;
+            });
+        }
+
+        function getTypeShortLabel(type) {
+            if (type === "PG") return "Pilihan Ganda";
+            if (type === "ISIAN") return "Isian";
+            return "Uraian";
+        }
+
+        // =========================================================================
+        // 5. RENDERING PROGRES, SIDEBAR, DAN 1 SOAL AKTIF
+        // =========================================================================
+        function updateProgressUI() {
+            const total = QUESTIONS_DATA.length;
+            const count = appState.mastered.length;
+            const pct = Math.round((count / total) * 100);
+            document.getElementById("progress-count").textContent = count;
+            document.getElementById("progress-bar").style.width = `${pct}%`;
+        }
+
+        function renderApp() {
+            const filtered = getFilteredQuestions();
+
+            // Pastikan activeId ada di dalam daftar hasil filter
+            if (filtered.length > 0 && !filtered.some(q => q.id === appState.activeId)) {
+                appState.activeId = filtered[0].id;
+            }
+
+            renderSidebar(filtered);
+            renderActiveQuestion(filtered);
+            updateProgressUI();
+        }
+
+        function renderSidebar(filtered) {
+            const listEl = document.getElementById("question-list");
+            const countEl = document.getElementById("sidebar-count");
+            countEl.textContent = `${filtered.length} soal`;
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">Tidak ada soal pada kombinasi filter ini.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(q => {
+                const isActive = q.id === appState.activeId;
+                const isMastered = appState.mastered.includes(q.id);
+
+                const cardCls = isActive
+                    ? "bg-indigo-50/80 border-indigo-300 shadow-sm"
+                    : "bg-white border-slate-200/80 hover:border-indigo-200 hover:bg-slate-50/70";
+
+                const numCls = isActive
+                    ? "bg-indigo-600 text-white shadow-sm"
+                    : isMastered
+                        ? "bg-emerald-100 text-emerald-700"
+                        : "bg-slate-100 text-slate-700";
+
+                return `
+                    <button onclick="selectQuestion(${q.id})"
+                        id="sidebar-item-${q.id}"
+                        class="w-full text-left p-2.5 rounded-2xl border transition flex items-center gap-3 active:scale-[0.99] ${cardCls}">
+                        <span class="w-9 h-9 rounded-xl font-extrabold text-sm flex items-center justify-center shrink-0 ${numCls}">
+                            ${q.id}
+                        </span>
+                        <div class="min-w-0 flex-1">
+                            <div class="text-sm font-bold text-slate-900 truncate">${q.materi}</div>
+                            <div class="text-xs text-slate-500 truncate">${getTypeShortLabel(q.type)} • ${q.topicGroup}</div>
+                        </div>
+                        ${isMastered ? `<span class="text-emerald-600 font-bold text-sm shrink-0" title="Sudah Paham">✓</span>` : ''}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function renderActiveQuestion(filtered) {
+            const container = document.getElementById("active-question-card");
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="p-12 text-center">
+                        <div class="text-4xl mb-3">🔍</div>
+                        <h3 class="text-base font-bold text-slate-800">Tidak ada soal pada filter ini</h3>
+                        <p class="text-sm text-slate-500 mt-1">Silakan pilih kategori atau materi lain di bagian atas.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const currentIndex = filtered.findIndex(q => q.id === appState.activeId);
+            const q = filtered[currentIndex] || filtered[0];
+            const prevQ = currentIndex > 0 ? filtered[currentIndex - 1] : null;
+            const nextQ = currentIndex < filtered.length - 1 ? filtered[currentIndex + 1] : null;
+
+            const isMastered = appState.mastered.includes(q.id);
+            const checkedObj = appState.checkedAnswers[q.id];
+            const revealedCount = appState.revealedSteps[q.id] || 0;
+            const totalSteps = q.tutorSteps.length;
+            const allRevealed = revealedCount >= totalSteps;
+
+            // Blok Gambar SVG jika soal bergambar
+            const imageHtml = q.imageKey && SVG_ASSETS[q.imageKey] ? `
+                <div class="mb-4 p-4 rounded-2xl border border-slate-200 sketch-paper flex flex-col items-center justify-center">
+                    ${SVG_ASSETS[q.imageKey]}
+                    <span class="text-[11px] font-medium text-slate-400 mt-2">Ilustrasi Sketsa Soal Nomor ${q.id}</span>
+                </div>
+            ` : "";
+
+            // Blok Area "Coba Jawab Sendiri Dulu!" sesuai jenis soal
+            let practiceHtml = "";
+
+            if (q.type === "PG") {
+                const chosenKey = appState.selectedPg[q.id] || (checkedObj ? checkedObj.value : "");
+                const keys = ["a", "b", "c", "d"];
+                practiceHtml = `
+                    <div class="space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            ${keys.map(k => {
+                                const isChosen = chosenKey === k;
+                                const isChecked = Boolean(checkedObj);
+                                const isKeyCorrect = k === q.answer;
+                                let optCls = "bg-white border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/30 text-slate-700";
+                                let badge = "";
+
+                                if (isChecked) {
+                                    if (isChosen && isKeyCorrect) {
+                                        optCls = "bg-emerald-50 border-emerald-500 text-emerald-950 ring-1 ring-emerald-500 font-semibold";
+                                        badge = `<span class="ml-auto text-xs font-bold text-emerald-700">Benar ✓</span>`;
+                                    } else if (isChosen && !isKeyCorrect) {
+                                        optCls = "bg-rose-50 border-rose-400 text-rose-900 ring-1 ring-rose-400 font-semibold";
+                                        badge = `<span class="ml-auto text-xs font-bold text-rose-600">Salah ✕</span>`;
+                                    } else if (isKeyCorrect && allRevealed) {
+                                        optCls = "bg-emerald-50/60 border-emerald-400 text-emerald-900 font-semibold";
+                                        badge = `<span class="ml-auto text-xs font-bold text-emerald-600">Kunci ✓</span>`;
+                                    }
+                                } else if (isChosen) {
+                                    optCls = "bg-indigo-50 border-indigo-500 text-indigo-950 ring-1 ring-indigo-500 font-semibold";
+                                }
+
+                                return `
+                                    <button onclick="pickPgOption(${q.id}, '${k}')"
+                                        class="w-full text-left p-3.5 rounded-2xl border transition flex items-start gap-3 active:scale-[0.99] ${optCls}">
+                                        <span class="w-6 h-6 rounded-lg ${isChosen ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'} font-bold text-xs flex items-center justify-center uppercase shrink-0 mt-0.5">${k}</span>
+                                        <span class="text-sm leading-snug">${q.options[k]}</span>
+                                        ${badge}
+                                    </button>
+                                `;
+                            }).join("")}
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                            <div>
+                                ${checkedObj ? `
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl ${checkedObj.isCorrect ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">
+                                        ${checkedObj.isCorrect ? '🎉 Mantap! Pilihanmu sudah tepat.' : '💡 Belum tepat. Coba buka langkah tutorial di bawah!'}
+                                    </span>
+                                ` : `<span class="text-xs text-slate-400">Pilih salah satu huruf a, b, c, atau d lalu klik Periksa Jawaban.</span>`}
+                            </div>
+                            <button onclick="checkPgAnswer(${q.id})"
+                                class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition active:scale-95 shrink-0">
+                                Periksa Jawaban
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (q.type === "ISIAN") {
+                const currentVal = checkedObj ? checkedObj.value : "";
+                practiceHtml = `
+                    <div class="space-y-3">
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <input type="text" id="isian-input-${q.id}" value="${escapeHtml(currentVal)}"
+                                placeholder="Ketik jawabanmu di sini..."
+                                onkeydown="if(event.key==='Enter') checkIsianAnswer(${q.id})"
+                                class="flex-1 px-4 py-3 rounded-2xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            <button onclick="checkIsianAnswer(${q.id})"
+                                class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition active:scale-95 shrink-0">
+                                Periksa Jawaban
+                            </button>
+                        </div>
+                        ${checkedObj ? `
+                            <div class="text-xs font-bold px-4 py-2.5 rounded-xl border ${checkedObj.isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-rose-50 border-rose-200 text-rose-800'}">
+                                ${checkedObj.isCorrect ? '🎉 Hebat! Jawaban isianmu benar!' : '💡 Belum tepat. Coba periksa ejaan atau klik "Buka Langkah 1" di bawah.'}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            } else {
+                // URAIAN
+                const currentVal = checkedObj ? checkedObj.value : "";
+                practiceHtml = `
+                    <div class="space-y-3">
+                        <textarea id="uraian-input-${q.id}" rows="3"
+                            placeholder="Ketik jawaban uraianmu di sini..."
+                            class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">${escapeHtml(currentVal)}</textarea>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span class="text-xs text-slate-400">Simpan draf jawabanmu lalu cocokkan dengan contoh jawaban lengkap di tutorial.</span>
+                            <button onclick="saveAndRevealUraian(${q.id})"
+                                class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition active:scale-95 shrink-0">
+                                Periksa &amp; Cocokkan
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Blok Langkah Tutorial Bertahap
+            let tutorialContentHtml = "";
+            if (revealedCount === 0) {
+                tutorialContentHtml = `
+                    <p class="text-sm italic text-slate-500">
+                        Klik <strong>"Buka Langkah 1"</strong> untuk belajar bertahap, atau <strong>"Tampilkan Semua"</strong> untuk langsung melihat seluruh pembahasan.
+                    </p>
+                `;
+            } else {
+                const visibleSteps = q.tutorSteps.slice(0, revealedCount);
+                tutorialContentHtml = `
+                    <div class="space-y-2.5 fade-in">
+                        ${visibleSteps.map((step, idx) => `
+                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                                <p class="text-sm text-slate-700 leading-relaxed">${step}</p>
+                            </div>
+                        `).join("")}
+
+                        ${allRevealed ? `
+                            <div class="mt-3 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2 fade-in">
+                                <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">
+                                    ${q.type === "URAIAN" ? "Contoh Jawaban Lengkap (Skor Maksimal)" : "Kesimpulan Kunci Jawaban"}
+                                </div>
+                                ${q.type === "PG" ? `
+                                    <div class="text-sm font-bold text-emerald-950">
+                                        Jawaban Benar: <span class="uppercase">${q.answer}. ${q.options[q.answer]}</span>
+                                    </div>
+                                ` : q.type === "ISIAN" ? `
+                                    <div class="text-sm font-bold text-emerald-950">
+                                        Kunci Jawaban: <span class="uppercase">${q.answerDisplay}</span>
+                                    </div>
+                                ` : `
+                                    <div class="text-sm text-emerald-950 whitespace-pre-line leading-relaxed font-medium">${q.sampleAnswer}</div>
+                                    <div class="pt-2 border-t border-emerald-200/80">
+                                        <div class="text-xs font-bold text-emerald-800 mb-1">Checklist Kelengkapan Jawaban:</div>
+                                        <ul class="space-y-1">
+                                            ${q.checklist.map(c => `<li class="text-xs text-emerald-900 flex items-start gap-1.5"><span class="text-emerald-600 font-bold">✓</span><span>${c}</span></li>`).join("")}
+                                        </ul>
+                                    </div>
+                                `}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            // Render keseluruhan Kartu Soal Aktif
+            container.innerHTML = `
+                <div class="fade-in">
+                    <!-- Top Bar Kartu: Badges & Tombol Tandai Sudah Paham -->
+                    <div class="px-5 sm:px-6 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-3.5 py-1 rounded-full bg-indigo-600 text-white text-xs sm:text-sm font-bold shadow-sm">Nomor ${q.id}</span>
+                            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">${getTypeShortLabel(q.type)}</span>
+                            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200/80 text-xs font-semibold">${q.materi}</span>
+                            <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200/80 text-xs font-semibold">Level ${q.level}</span>
+                        </div>
+                        <button onclick="toggleMastered(${q.id})"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border text-xs sm:text-sm font-semibold transition active:scale-95 ${isMastered ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300 hover:text-indigo-700'}">
+                            <span>✓</span>
+                            <span>${isMastered ? 'Sudah Paham' : 'Tandai Sudah Paham'}</span>
+                        </button>
+                    </div>
+
+                    <!-- Isi Utama Kartu -->
+                    <div class="p-5 sm:p-6 space-y-6">
+
+                        <!-- 1. KOTAK BEDAH KISI-KISI -->
+                        <div class="p-4 sm:p-5 rounded-2xl bg-indigo-50/60 border border-indigo-100 space-y-3">
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                                    </svg>
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-700">Bedah Kisi-Kisi</div>
+                                    <p class="text-sm text-slate-700 leading-relaxed">
+                                        <strong class="text-slate-900">Indikator:</strong> ${q.indikator}
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-xl border border-indigo-100/90 p-3.5 sm:p-4 text-sm text-slate-700 leading-relaxed shadow-xs">
+                                <strong class="text-indigo-700">Kunci Strategi:</strong> ${q.strategi}
+                            </div>
+                        </div>
+
+                        <!-- 2. CONTOH SOAL -->
+                        <div class="space-y-2.5">
+                            <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                                <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+                                <span>Contoh Soal</span>
+                            </div>
+                            <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-white">
+                                ${imageHtml}
+                                <p class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">${q.question}</p>
+                            </div>
+                        </div>
+
+                        <!-- 3. COBA JAWAB SENDIRI DULU! -->
+                        <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-white space-y-3.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 text-sm font-bold text-slate-900">
+                                    <span class="text-emerald-600">✏️</span>
+                                    <span>Coba Jawab Sendiri Dulu!</span>
+                                </div>
+                                ${q.formatHint ? `<span class="text-xs font-medium text-slate-400">Petunjuk: ${q.formatHint}</span>` : ''}
+                            </div>
+                            ${practiceHtml}
+                        </div>
+
+                        <!-- 4. TUTORIAL CARA MENGERJAKAN (BERTAHAP) -->
+                        <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-white space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-800">
+                                    <span class="text-indigo-600 text-base">💡</span>
+                                    <span>Tutorial Cara Mengerjakan</span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    ${!allRevealed ? `
+                                        <button onclick="openNextStep(${q.id})"
+                                            class="px-3.5 py-2 rounded-xl border border-indigo-200 bg-white hover:bg-indigo-50 text-indigo-600 text-xs sm:text-sm font-bold transition active:scale-95">
+                                            Buka Langkah ${revealedCount + 1}
+                                        </button>
+                                    ` : ''}
+                                    <button onclick="toggleAllSteps(${q.id})"
+                                        class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition active:scale-95">
+                                        ${allRevealed ? 'Sembunyikan' : 'Tampilkan Semua'}
+                                    </button>
+                                </div>
+                            </div>
+                            ${tutorialContentHtml}
+                        </div>
+
+                    </div>
+
+                    <!-- BAR NAVIGASI BAWAH: SEBELUMNYA & NEXT -->
+                    <div class="px-5 sm:px-6 py-4 bg-slate-50 border-t border-slate-200/80 flex items-center justify-between gap-3">
+                        <button onclick="${prevQ ? `selectQuestion(${prevQ.id})` : ''}"
+                            ${!prevQ ? 'disabled' : ''}
+                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition ${prevQ ? 'bg-white border-slate-200 text-slate-700 hover:border-indigo-300 hover:text-indigo-700 active:scale-95' : 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed'}">
+                            <span>←</span>
+                            <span class="hidden sm:inline">Sebelumnya</span>
+                            ${prevQ ? `<span class="sm:hidden">No. ${prevQ.id}</span>` : ''}
+                        </button>
+
+                        <div class="text-xs sm:text-sm font-semibold text-slate-500">
+                            Soal <strong class="text-slate-900">${currentIndex + 1}</strong> dari <strong class="text-slate-900">${filtered.length}</strong>
+                        </div>
+
+                        <button onclick="${nextQ ? `selectQuestion(${nextQ.id})` : ''}"
+                            ${!nextQ ? 'disabled' : ''}
+                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm ${nextQ ? 'bg-indigo-600 hover:bg-indigo-700 text-white active:scale-95' : 'bg-slate-200 text-slate-400 cursor-not-allowed shadow-none'}">
+                            <span>${nextQ ? `Next (No. ${nextQ.id})` : 'Selesai'}</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 6. HANDLER INTERAKSI PENGGUNA
+        // =========================================================================
+        window.selectQuestion = function(id) {
+            appState.activeId = id;
+            renderApp();
+
+            // Gulir lembut ke atas kartu soal di mobile agar langsung terlihat
+            if (window.innerWidth < 1024) {
+                const card = document.getElementById("active-question-card");
+                if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+            // Pastikan item aktif di sidebar juga terlihat
+            const sidebarItem = document.getElementById(`sidebar-item-${id}`);
+            if (sidebarItem) {
+                sidebarItem.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+        };
+
+        window.pickPgOption = function(id, key) {
+            appState.selectedPg[id] = key;
+            // Jika sebelumnya sudah dicek, reset status cek agar bisa mencoba lagi
+            if (appState.checkedAnswers[id]) {
+                delete appState.checkedAnswers[id];
+            }
+            renderApp();
+        };
+
+        window.checkPgAnswer = function(id) {
+            const q = QUESTIONS_DATA.find(item => item.id === id);
+            const chosen = appState.selectedPg[id] || (appState.checkedAnswers[id] && appState.checkedAnswers[id].value);
+            if (!chosen) {
+                showToast("Pilih huruf a, b, c, atau d dulu ya!", "✍️");
+                return;
+            }
+            const isCorrect = chosen === q.answer;
+            appState.checkedAnswers[id] = { value: chosen, isCorrect };
+            saveState();
+            renderApp();
+            showToast(isCorrect ? `Nomor ${id} Benar! Kerja bagus!` : `Nomor ${id} belum tepat, yuk buka Langkah 1!`, isCorrect ? "🎉" : "💡");
+        };
+
+        window.checkIsianAnswer = function(id) {
+            const input = document.getElementById(`isian-input-${id}`);
+            if (!input) return;
+            const val = input.value.trim();
+            if (!val) {
+                showToast("Ketik jawabanmu terlebih dahulu ya!", "✍️");
+                return;
+            }
+            const q = QUESTIONS_DATA.find(item => item.id === id);
+            const isCorrect = isIsianCorrect(q, val);
+            appState.checkedAnswers[id] = { value: val, isCorrect };
+            saveState();
+            renderApp();
+            showToast(isCorrect ? `Isian Nomor ${id} Benar!` : `Belum tepat, yuk buka Langkah 1!`, isCorrect ? "🎉" : "💡");
+        };
+
+        window.saveAndRevealUraian = function(id) {
+            const textarea = document.getElementById(`uraian-input-${id}`);
+            const q = QUESTIONS_DATA.find(item => item.id === id);
+            const val = textarea ? textarea.value.trim() : "";
+            appState.checkedAnswers[id] = { value: val, isCorrect: true };
+            appState.revealedSteps[id] = q.tutorSteps.length;
+            saveState();
+            renderApp();
+            showToast("Jawaban disimpan! Cocokkan dengan contoh jawaban lengkap di bawah.", "📋");
+        };
+
+        window.openNextStep = function(id) {
+            const q = QUESTIONS_DATA.find(item => item.id === id);
+            const curr = appState.revealedSteps[id] || 0;
+            if (curr < q.tutorSteps.length) {
+                appState.revealedSteps[id] = curr + 1;
+                renderApp();
+            }
+        };
+
+        window.toggleAllSteps = function(id) {
+            const q = QUESTIONS_DATA.find(item => item.id === id);
+            const curr = appState.revealedSteps[id] || 0;
+            appState.revealedSteps[id] = curr >= q.tutorSteps.length ? 0 : q.tutorSteps.length;
+            renderApp();
+        };
+
+        window.toggleMastered = function(id) {
+            const idx = appState.mastered.indexOf(id);
+            if (idx === -1) {
+                appState.mastered.push(id);
+                showToast(`Nomor ${id} ditandai sudah paham!`, "✅");
+            } else {
+                appState.mastered.splice(idx, 1);
+            }
+            saveState();
+            renderApp();
+        };
+
+        // =========================================================================
+        // 7. UPDATE STYLE TOMBOL FILTER & INISIALISASI
+        // =========================================================================
+        function updateFilterStyles() {
+            document.querySelectorAll(".cat-btn").forEach(btn => {
+                const active = btn.dataset.cat === appState.category;
+                btn.className = active
+                    ? "cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-indigo-600 shadow-sm"
+                    : "cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900";
+            });
+
+            const topicColors = {
+                "ALL": { active: "bg-slate-900 text-white border-slate-900", idle: "bg-white text-slate-700 border-slate-200 hover:bg-slate-50" },
+                "Sketsa": { active: "bg-blue-600 text-white border-blue-600", idle: "bg-white text-blue-600 border-blue-200 hover:bg-blue-50" },
+                "Pakaian Formal": { active: "bg-emerald-600 text-white border-emerald-600", idle: "bg-white text-emerald-600 border-emerald-200 hover:bg-emerald-50" },
+                "Pakaian Kasual": { active: "bg-amber-500 text-white border-amber-500", idle: "bg-white text-amber-600 border-amber-200 hover:bg-amber-50" },
+                "Profesi & Cosplay": { active: "bg-purple-600 text-white border-purple-600", idle: "bg-white text-purple-600 border-purple-200 hover:bg-purple-50" }
+            };
+
+            document.querySelectorAll(".topic-btn").forEach(btn => {
+                const t = btn.dataset.topic;
+                const active = t === appState.topic;
+                const palette = topicColors[t] || topicColors["ALL"];
+                btn.className = `topic-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm ${active ? 'font-bold ' + palette.active : 'font-semibold ' + palette.idle} border transition`;
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            loadState();
+
+            // Event Filter Jenis Soal
+            document.querySelectorAll(".cat-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    appState.category = btn.dataset.cat;
+                    updateFilterStyles();
+                    renderApp();
+                });
+            });
+
+            // Event Filter Materi
+            document.querySelectorAll(".topic-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    appState.topic = btn.dataset.topic;
+                    updateFilterStyles();
+                    renderApp();
+                });
+            });
+
+            // Toggle Daftar Nomor di Mobile
+            const btnMobileList = document.getElementById("toggle-mobile-list");
+            const qListEl = document.getElementById("question-list");
+            btnMobileList.addEventListener("click", () => {
+                appState.mobileListOpen = !appState.mobileListOpen;
+                qListEl.classList.toggle("hidden", !appState.mobileListOpen);
+                btnMobileList.textContent = appState.mobileListOpen ? "Sembunyikan" : "Tampilkan";
+            });
+
+            // Reset Progres (2x klik, tanpa confirm())
+            let resetPending = false;
+            const btnReset = document.getElementById("btn-reset-progress");
+            btnReset.addEventListener("click", () => {
+                if (!resetPending) {
+                    resetPending = true;
+                    showToast("Klik tombol reset sekali lagi untuk menghapus progres.", "⚠️");
+                    setTimeout(() => { resetPending = false; }, 3500);
+                } else {
+                    appState.mastered = [];
+                    appState.selectedPg = {};
+                    appState.checkedAnswers = {};
+                    appState.revealedSteps = {};
+                    saveState();
+                    renderApp();
+                    resetPending = false;
+                    showToast("Progres belajar berhasil direset.", "🔄");
+                }
+            });
+
+            // Modal Ringkasan Materi
+            const modal = document.getElementById("modal-ringkasan");
+            document.getElementById("btn-ringkasan").addEventListener("click", () => modal.classList.remove("hidden"));
+            document.getElementById("close-ringkasan").addEventListener("click", () => modal.classList.add("hidden"));
+            document.getElementById("close-ringkasan-btn").addEventListener("click", () => modal.classList.add("hidden"));
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal) modal.classList.add("hidden");
+            });
+
+            // Navigasi Keyboard Panah Kiri / Kanan untuk Prev / Next
+            document.addEventListener("keydown", (e) => {
+                const tag = document.activeElement && document.activeElement.tagName;
+                if (tag === "INPUT" || tag === "TEXTAREA") return;
+                const filtered = getFilteredQuestions();
+                const idx = filtered.findIndex(q => q.id === appState.activeId);
+                if (e.key === "ArrowRight" && idx < filtered.length - 1) {
+                    selectQuestion(filtered[idx + 1].id);
+                } else if (e.key === "ArrowLeft" && idx > 0) {
+                    selectQuestion(filtered[idx - 1].id);
+                }
+            });
+
+            updateFilterStyles();
+            renderApp();
+        });
+    </script>
+</body>
+</html>
